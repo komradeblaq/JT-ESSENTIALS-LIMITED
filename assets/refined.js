@@ -1,17 +1,63 @@
 /* Shared, keyboard-accessible navigation and product photo viewer. */
 (() => {
+ const header = document.querySelector('body > header');
  const nav = document.querySelector('body > nav.jt-main-nav');
  const toggle = document.querySelector('.jt-nav-toggle');
- if(nav && toggle){
-   toggle.hidden=false; nav.classList.add('jt-nav-ready');
-   toggle.addEventListener('click',()=>{
-      const open=nav.classList.toggle('jt-nav-open');
+ if(header && nav && toggle){
+   const mobile = window.matchMedia('(max-width:760px)');
+   const root = document.documentElement;
+   root.classList.add('jt-nav-root');
+   const scrim = document.createElement('div');
+   scrim.className='jt-nav-scrim'; scrim.hidden=true; scrim.setAttribute('aria-hidden','true');
+   document.body.append(scrim);
+   document.body.classList.add('jt-persistent-nav');
+   nav.classList.add('jt-nav-ready');
+   toggle.hidden=false;
+   toggle.setAttribute('aria-label','Open navigation menu');
+
+   // Keep the drawer and desktop bar immediately below the live header height.
+   function measureNavigation(){
+      const headerHeight=Math.ceil(header.getBoundingClientRect().height);
+      const navHeight=mobile.matches?0:Math.ceil(nav.getBoundingClientRect().height);
+      root.style.setProperty('--jt-header-size',headerHeight+'px');
+      root.style.setProperty('--jt-nav-size',navHeight+'px');
+   }
+   function setMenu(open,returnFocus=false){
+      open=Boolean(open && mobile.matches);
+      nav.classList.toggle('jt-nav-open',open);
+      document.body.classList.toggle('jt-menu-expanded',open);
       toggle.setAttribute('aria-expanded',String(open));
+      toggle.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');
       toggle.innerHTML=open?'✕ <span>Close</span>':'☰ <span>Menu</span>';
-   });
+      scrim.hidden=!open;
+      if(open){nav.scrollTop=0;measureNavigation();}
+      if(returnFocus)toggle.focus({preventScroll:true});
+   }
+   toggle.addEventListener('click',()=>setMenu(!nav.classList.contains('jt-nav-open')));
+   scrim.addEventListener('click',()=>setMenu(false,true));
    nav.addEventListener('click',e=>{
-      if(e.target.closest('a')){nav.classList.remove('jt-nav-open');toggle.setAttribute('aria-expanded','false');toggle.innerHTML='☰ <span>Menu</span>';}
+      if(e.target.closest('a')){setMenu(false);measureNavigation();}
    });
+   // Escape, clicking the dimmed page, or selecting a link dismisses the menu
+   // without forcing a visitor to scroll back up to the header.
+   document.addEventListener('keydown',e=>{
+      if(e.key==='Escape'&&nav.classList.contains('jt-nav-open')){
+         e.preventDefault();setMenu(false,true);
+      }
+   });
+   function onResize(){
+      if(!mobile.matches&&nav.classList.contains('jt-nav-open'))setMenu(false);
+      measureNavigation();
+   }
+   window.addEventListener('resize',onResize,{passive:true});
+   window.addEventListener('orientationchange',onResize,{passive:true});
+   if(typeof ResizeObserver==='function'){
+      const observer=new ResizeObserver(measureNavigation);
+      observer.observe(header);observer.observe(nav);
+   }
+   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(measureNavigation);
+   measureNavigation();
+
    const segment=location.pathname.endsWith('/')?'':(location.pathname.split('/').pop()||'');
    const page=segment ? (segment.endsWith('.html')?segment:segment+'.html') : 'index.html';
    nav.querySelectorAll('a').forEach(a=>{
