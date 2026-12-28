@@ -1,0 +1,14 @@
+# Cloudflare Pages reads this file automatically. Other static hosts can ignore it.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+# Certificates and catalogue records can be updated without stale browser copies.
+/coa-documents/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/assets/coa-documents.js
+  Cache-Control: public, max-age=0, must-revalidate
+
+/assets/products.js
+  Cache-Control: public, max-age=0, must-revalidate

@@ -3,9 +3,9 @@
 <head>
 
   <!-- JT Essentials brand favicon -->
-  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=3">
-  <link rel="icon" type="image/png" sizes="512x512" href="/images/favicon.png?v=3">
-  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png?v=3">
+  <link rel="icon" type="image/x-icon" href="favicon.ico?v=3">
+  <link rel="icon" type="image/png" sizes="512x512" href="images/favicon.png?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png?v=3">
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18239300449"></script>
   <script>
@@ -35,7 +35,7 @@
 
 <link rel="apple-touch-icon" href="images/favicon.png">
 
-<link rel="icon" type="image/png" sizes="48x48" href="/images/favicon.png">
+<link rel="icon" type="image/png" sizes="48x48" href="images/favicon.png">
 
 <style>
 
@@ -1191,9 +1191,11 @@ body.jt-cac-lock{overflow:hidden}
 
 </style>
 
+<link rel="stylesheet" href="assets/refined.css">
+<script defer src="assets/refined.js"></script>
 </head>
 
-<body>
+<body class="jt-home">
 <!-- =========================
      HEADER
 ========================= -->
@@ -1222,7 +1224,7 @@ body.jt-cac-lock{overflow:hidden}
     <div class="search-box">
       <input
         type="text"
-        placeholder="Search products..."
+        placeholder="Search products..." aria-label="Search products"
         onkeyup="searchProducts()"
         id="search"
       >
@@ -1230,16 +1232,17 @@ body.jt-cac-lock{overflow:hidden}
 
   </div>
 
-</header>
+<button type="button" class="jt-nav-toggle" aria-controls="jt-main-nav" aria-expanded="false" hidden>☰ <span>Menu</span></button></header>
 
 
 <!-- =========================
      NAVIGATION
 ========================= -->
 
-<nav>
+<nav id="jt-main-nav" class="jt-main-nav" aria-label="Main navigation">
 
   <a href="#raw">Raw Materials</a>
+  <a href="coa-analysis.html" class="jt-coa-link">COA Analysis</a>
 
   <a href="#about">About Us</a>
 
@@ -1290,10 +1293,12 @@ body.jt-cac-lock{overflow:hidden}
       <a href="#contact" class="hero-btn secondary">
         Contact Us
       </a>
+      <a href="coa-analysis.html" class="hero-btn jt-hero-coa">View COA Analysis &rarr;</a>
 
     </div>
 
   </div>
+  <div class="jt-hero-visual"><img src="images/optimized/SOYA_BEANS.jpg.webp" alt="Soya beans and feed ingredients" fetchpriority="high" width="700" height="700"><div class="jt-hero-photo-caption"><span>Raw materials &amp; feed ingredients</span><strong>Supplying farms and feed mills</strong></div></div>
 
 </section>
 
@@ -1385,8 +1390,12 @@ body.jt-cac-lock{overflow:hidden}
 
 <!-- PRODUCTS -->
 
+<div class="jt-catalogue-meta"><span id="jt-product-count" aria-live="polite"></span><a href="coa-analysis.html">COA Analysis &rarr;</a></div>
 <div class="container" id="products"></div>
+<p class="jt-empty-products" id="jt-empty-products" hidden>No matching materials. Try another search or category.</p>
 
+
+<section class="jt-coa-banner"><div><h2>Certificate of Analysis</h2><p>Browse our raw materials and request the relevant batch-specific quality documentation.</p></div><a href="coa-analysis.html">Explore COA Analysis &rarr;</a></section>
 
 <!-- =========================
      DELIVERY STRIP
@@ -1447,7 +1456,7 @@ body.jt-cac-lock{overflow:hidden}
 </section>
 
 <!-- CUSTOMER FEEDBACK: verified customer-submitted feedback only -->
-<section class="jt-extra" id="customer-feedback"><div class="jt-extra-inner jt-reveal"><div class="jt-eyebrow">Customer experience</div><h2>What our customers say</h2><p class="jt-lead">Real feedback shared with JT Essentials Limited. We publish customer comments with permission and do not invent reviews.</p><div class="jt-testimonial-wrap"><img src="images/customer-feedback-sunday-louis.png" alt="Customer feedback artwork shared by Sunday Louis" loading="lazy"><div class="jt-testimonial-card jt-testimonial-copy"><div class="jt-eyebrow">Verified customer-submitted feedback · Sunday Louis</div><blockquote>“I bought from them, they are extremely reliable and they delivered quality materials to Delta State for me.”</blockquote><small>Customer feedback artwork supplied to JT Essentials Limited.</small><p style="margin-top:18px"><a class="jt-action" href="https://wa.me/2348050232371?text=Hello%20JT%20Essentials%2C%20I%20would%20like%20to%20share%20feedback%20about%20my%20experience." target="_blank" rel="noopener">Share your experience</a></p></div></div></div></section>
+<section class="jt-extra" id="customer-feedback"><div class="jt-extra-inner jt-reveal"><div class="jt-eyebrow">Customer experience</div><h2>What our customers say</h2><p class="jt-lead">Real feedback shared with JT Essentials Limited. We publish customer comments with permission and do not invent reviews.</p><div class="jt-testimonial-wrap"><img src="images/optimized/customer-feedback-sunday-louis.png.webp" alt="Customer feedback artwork shared by Sunday Louis" loading="lazy"><div class="jt-testimonial-card jt-testimonial-copy"><div class="jt-eyebrow">Verified customer-submitted feedback · Sunday Louis</div><blockquote>“I bought from them, they are extremely reliable and they delivered quality materials to Delta State for me.”</blockquote><small>Customer feedback artwork supplied to JT Essentials Limited.</small><p style="margin-top:18px"><a class="jt-action" href="https://wa.me/2348050232371?text=Hello%20JT%20Essentials%2C%20I%20would%20like%20to%20share%20feedback%20about%20my%20experience." target="_blank" rel="noopener">Share your experience</a></p></div></div></div></section>
 
 <!-- FEED LIBRARY CTA -->
 <section class="jt-extra" style="padding-top:0"><div class="jt-extra-inner"><div class="jt-feed-card"><div><div class="jt-eyebrow">Practical farm resources</div><h2 style="margin-bottom:6px">Explore sample livestock feed formulations</h2><p class="jt-lead">Browse stage-based examples and scale ingredient quantities for your batch size. Formulas are references and should be checked against ingredient analysis and animal requirements.</p></div><a class="jt-action" href="feed-formulations.html">Open formulation library →</a></div></div></section>
@@ -1626,7 +1635,7 @@ body.jt-cac-lock{overflow:hidden}
 ========================= -->
 
 <div
-  id="floating-cart"
+  id="floating-cart" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCart()}"
   onclick="openCart()"
 >
   🛒 Cart (<span id="count">0</span>)
@@ -1636,7 +1645,7 @@ body.jt-cac-lock{overflow:hidden}
 <!-- WHATSAPP -->
 
 <div
-  id="whatsapp"
+  id="whatsapp" role="button" tabindex="0" aria-label="Chat on WhatsApp" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openWhatsApp()}"
   onclick="openWhatsApp()"
   title="Chat with JT Essentials Limited"
 >
@@ -1965,235 +1974,17 @@ body.jt-cac-lock{overflow:hidden}
 
   All Rights Reserved.
 
-</footer>
+<div class="jt-footer-links"><a href="index.html">Home</a><a href="index.html#raw">Raw Materials</a><a href="coa-analysis.html">COA Analysis</a><a href="index.html#contact">Contact</a></div></footer>
 
 
+<script src="assets/products.js"></script>
 <script>
 
 /* =========================
    PRODUCTS
 ========================= */
 
-const products = [
-
-  {
-    name:"MAIZE",
-    price:"₦450/kg",
-    cat:"grain",
-    img:"MAIZE.jpg"
-  },
-
-  {
-    name:"SOYA MEAL",
-    price:"₦850/kg",
-    cat:"protein",
-    img:"SOYA_MEAL.jpg"
-  },
-
-  {
-    name:"SOYA CAKE",
-    price:"₦800/kg",
-    cat:"protein",
-    img:"SOYA_CAKE.jpg"
-  },
-
-  {
-    name:"FULL FAT SOYA",
-    price:"₦1,050/kg",
-    cat:"protein",
-    img:"FULLFATSOYA.jpg"
-  },
-
-  {
-    name:"GROUNDNUT CAKE",
-    price:"₦700/kg",
-    cat:"protein",
-    img:"GROUNDNUT_CAKE.jpg"
-  },
-
-  {
-    name:"BREWERY DRY GRAIN",
-    price:"₦280/kg",
-    cat:"additives",
-    img:"BREWERY_DRY_GRAIN.jpg"
-  },
-
-  {
-    name:"LOCAL FISHMEAL",
-    price:"₦1,850/kg",
-    cat:"protein",
-    img:"LOCAL_FISHMEAL.jpg"
-  },
-
-  {
-    name:"GALA WASTE",
-    price:"₦400/kg",
-    cat:"protein",
-    img:"GALAWASTE.jpg"
-  },
-
-  {
-    name:"RICE BRAN",
-    price:"₦200/kg",
-    cat:"grain",
-    img:"RICE_BRAN.jpg"
-  },
-
-  {
-    name:"PALM KERNEL CAKE",
-    price:"₦350/kg",
-    cat:"protein",
-    img:"PALM_KERNEL_CAKE.jpg"
-  },
-
-  {
-    name:"MAIZE OFFAL",
-    price:"₦300/kg",
-    cat:"grain",
-    img:"MAIZE_OFFAL.jpg"
-  },
-
-  {
-    name:"WHEAT OFFAL",
-    price:"₦450/kg",
-    cat:"grain",
-    img:"WHEAT_OFFAL.jpg"
-  },
-
-  {
-    name:"LIMESTONE",
-    price:"₦100/kg",
-    cat:"additives",
-    img:"LIMESTONE.jpg"
-  },
-
-  {
-    name:"BONE MEAL",
-    price:"₦350/kg",
-    cat:"additives",
-    img:"BONE_MEAL.jpg"
-  },
-
-  {
-    name:"INDUSTRIAL BONE MEAL",
-    price:"₦730/kg",
-    cat:"additives",
-    img:"INDUSTRIALBONEMEAL.jpg"
-  },
-
-  {
-    name:"BLOOD MEAL",
-    price:"₦850/kg",
-    cat:"protein",
-    img:"BLOOD_MEAL.jpg"
-  },
-
-  {
-    name:"METHIONINE",
-    price:"₦125,000/bag",
-    cat:"additives",
-    img:"METHIONINE.jpg"
-  },
-
-  {
-    name:"LYSINE",
-    price:"₦85,000/bag",
-    cat:"additives",
-    img:"LYSINE.jpg"
-  },
-
-  {
-    name:"ENZYMES",
-    price:"₦110,000/bag",
-    cat:"additives",
-    img:"ENZYMES.jpg"
-  },
-
-  {
-    name:"TOXIN BLINDER",
-    price:"₦65,000/bag",
-    cat:"additives",
-    img:"TOXIN_BLINDER.jpg"
-  },
-
-   {
-    name:"MOLASSES",
-    price:"₦1,650/kg",
-    cat:"additives",
-    img:"MOLASSES.jpg"
-  },
-
-   {
-    name:"CHOLINE CHLORIDE",
-    price:"₦90,000/bag",
-    cat:"additives",
-    img:"CHOLINECHLORIDE.jpg"
-  },
-
-   {
-    name:"PROBIOTICS",
-    price:"₦6,500/kg",
-    cat:"additives",
-    img:"PROBIOTICS.jpg"
-  },
-
-   {
-    name:"RUMINANT PREMIX",
-    price:"₦8,000/kg",
-    cat:"additives",
-    img:"RUMINANTPREMIX.jpg"
-  },
-
-   {
-    name:"POULTRY MEAL",
-    price:"₦2,200/kg",
-    cat:"additives",
-    img:"POULTRYMEAL.jpg"
-  },
-
-  {
-    name:"DCP",
-    price:"₦90,000/bag",
-    cat:"additives",
-    img:"DCP.jpg"
-  },
-
-  {
-    name:"SALT",
-    price:"₦20,000/bag",
-    cat:"additives",
-    img:"SALT.jpg"
-  },
-
-  {
-    name:"PREMIX",
-    price:"₦4,000/kg",
-    cat:"additives",
-    img:"PREMIX.jpg"
-  },
-
-  {
-    name:"BREAD",
-    price:"₦400/kg",
-    cat:"grain",
-    img:"BREAD.jpg"
-  },
-
-  {
-    name:"VITAMIN C",
-    price:"₦5,500",
-    cat:"additives",
-    img:"VITAMIN_C.jpg"
-  },
-
-  {
-    name:"CASSAVA",
-    price:"₦4500/kg",
-    cat:"grain",
-    img:"CASSAVA.jpg"
-  }
-
-];
+// Catalogue loaded from assets/products.js.
 
 
 /* =========================
@@ -2202,26 +1993,24 @@ const products = [
 
 const box = document.getElementById("products");
 
-products.forEach(p => {
-
-  box.innerHTML += `
+box.innerHTML = products.map(p => `
 
     <div class="card" data-cat="${p.cat}">
 
-      <div class="card-image-wrap">
+      <button type="button" class="card-image-wrap jt-image-trigger" data-image="images/${p.img}" data-title="${p.name}" aria-label="View full-size image of ${p.name}">
 
-        <div class="product-tag">
+        <span class="product-tag">
           JT ESSENTIALS
-        </div>
+        </span>
 
         <img
-          src="images/${p.img}"
+          src="images/optimized/${p.img}.webp"
           alt="${p.name}"
-          loading="lazy"
-          onerror="this.style.opacity='0.25'"
+          loading="lazy" decoding="async"
+          onerror="this.onerror=null;this.src='images/${p.img}'"
         >
-
-      </div>
+        <span class="jt-image-hint" aria-hidden="true">⤢</span>
+      </button>
 
       <h4>${p.name}</h4>
 
@@ -2246,73 +2035,40 @@ products.forEach(p => {
         </button>
 
       </div>
-
+      <a class="jt-card-coa" href="coa-analysis.html?material=${encodeURIComponent(p.name)}">View COA details &rarr;</a>
     </div>
 
-  `;
-
-});
+  `).join("");
 
 
 /* =========================
    FILTER
 ========================= */
 
-function filter(cat, clickedButton){
-
-  document.querySelectorAll(".card").forEach(card => {
-
-    card.style.display =
-      (cat === "all" || card.dataset.cat === cat)
-      ? "block"
-      : "none";
-
+let activeProductCategory = "all";
+function updateProductVisibility() {
+  const value = document.getElementById("search").value.toLowerCase().trim();
+  let count = 0;
+  document.querySelectorAll("#products .card").forEach(card => {
+    const show = (activeProductCategory === "all" || card.dataset.cat === activeProductCategory) && card.innerText.toLowerCase().includes(value);
+    card.style.display = show ? "" : "none";
+    if(show) count++;
   });
-
-
+  document.getElementById("jt-product-count").textContent = count + " of " + products.length + " materials";
+  document.getElementById("jt-empty-products").hidden = count !== 0;
+}
+function filter(cat, clickedButton) {
+  activeProductCategory = cat;
   document.querySelectorAll(".filter-btn").forEach(btn => {
-
-    btn.classList.remove("active");
-
+    btn.classList.toggle("active", btn === clickedButton);
+    btn.setAttribute("aria-pressed", String(btn === clickedButton));
   });
-
-
-  if(clickedButton){
-
-    clickedButton.classList.add("active");
-
-  }
-
+  updateProductVisibility();
 }
-
-
-/* =========================
-   SEARCH
-========================= */
-
-function searchProducts(){
-
-  const val =
-    document
-      .getElementById("search")
-      .value
-      .toLowerCase()
-      .trim();
-
-
-  document.querySelectorAll(".card").forEach(card => {
-
-    card.style.display =
-      card.innerText
-        .toLowerCase()
-        .includes(val)
-        ? "block"
-        : "none";
-
-  });
-
-}
-
+function searchProducts() { updateProductVisibility(); }
+document.getElementById("search").addEventListener("input", searchProducts);
+document.querySelectorAll(".filter-btn").forEach(btn => btn.setAttribute("aria-pressed",String(btn.classList.contains("active"))));
+updateProductVisibility();
 
 /* =========================
    CART STORAGE

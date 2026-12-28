@@ -3,9 +3,9 @@
 <head>
 
   <!-- JT Essentials brand favicon -->
-  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=3">
-  <link rel="icon" type="image/png" sizes="512x512" href="/images/favicon.png?v=3">
-  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png?v=3">
+  <link rel="icon" type="image/x-icon" href="favicon.ico?v=3">
+  <link rel="icon" type="image/png" sizes="512x512" href="images/favicon.png?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png?v=3">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -1045,10 +1045,12 @@ body.jt-cac-lock{overflow:hidden}
 
 </style>
 
+<link rel="stylesheet" href="assets/refined.css">
+<script defer src="assets/refined.js"></script>
 </head>
 
 
-<body>
+<body class="jt-farm-library">
 
 
 <!-- =========================================================
@@ -1086,14 +1088,14 @@ body.jt-cac-lock{overflow:hidden}
 
   </div>
 
-</header>
+<button type="button" class="jt-nav-toggle" aria-controls="jt-main-nav" aria-expanded="false" hidden>☰ <span>Menu</span></button></header>
 
 
 <!-- =========================================================
      NAVIGATION
 ========================================================= -->
 
-<nav>
+<nav id="jt-main-nav" class="jt-main-nav" aria-label="Main navigation">
 
   <a href="index.html">
     Home
@@ -1112,7 +1114,7 @@ body.jt-cac-lock{overflow:hidden}
   </a>
 
 <a href="feed-formulations.html">Feed Formulations</a>
-</nav>
+<a href="coa-analysis.html" class="jt-coa-link">COA Analysis</a><a href="index.html#raw">Raw Materials</a><a href="index.html#contact">Contact</a></nav>
 
 
 <!-- =========================================================
@@ -1654,7 +1656,7 @@ body.jt-cac-lock{overflow:hidden}
 
   </div>
 
-</footer>
+<div class="jt-footer-links"><a href="index.html">Home</a><a href="index.html#raw">Raw Materials</a><a href="coa-analysis.html">COA Analysis</a><a href="index.html#contact">Contact</a></div></footer>
 
 
 <script>

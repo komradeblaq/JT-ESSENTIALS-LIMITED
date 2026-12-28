@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>COA Analysis | JT Essentials Limited</title>
+<meta name="description" content="Browse laboratory reports and Certificates of Analysis for livestock feed raw materials, view or download available documents, and request batch-specific analysis.">
+<meta name="theme-color" content="#17263a">
+<link rel="canonical" href="https://jtessentialslimited.com/coa-analysis.html">
+<link rel="icon" type="image/x-icon" href="favicon.ico?v=3">
+<link rel="icon" type="image/png" href="images/favicon.png?v=3">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=3">
+<link rel="stylesheet" href="assets/refined.css">
+<link rel="stylesheet" href="assets/coa.css">
+<script defer src="assets/products.js"></script>
+<script defer src="assets/coa-documents.js"></script>
+<script defer src="assets/refined.js"></script>
+<script defer src="assets/coa.js"></script>
+</head>
+<body class="jt-coa">
+<header>
+  <div class="header-inner">
+    <a class="brand coa-brand" href="index.html" aria-label="JT Essentials Limited home">
+      <img src="images/LOGO.jpg" alt="">
+      <div><h1>JT ESSENTIALS LIMITED</h1><div class="brand-subtitle">...Quality You Can Rely On</div></div>
+    </a>
+  </div>
+  <button type="button" class="jt-nav-toggle" aria-controls="jt-main-nav" aria-expanded="false" hidden>☰ <span>Menu</span></button>
+</header>
+<nav class="jt-main-nav" id="jt-main-nav" aria-label="Main navigation">
+  <a href="index.html">Home</a><a href="index.html#raw">Raw Materials</a><a href="coa-analysis.html" class="jt-coa-link" aria-current="page">COA Analysis</a><a href="consultancy.html">Consultancy</a><a href="farm-help.html">Farm Help</a><a href="farm-library.html">Farm Library</a><a href="feed-formulations.html">Feed Formulations</a><a href="index.html#delivery-coverage">Delivery Coverage</a><a href="index.html#contact">Contact</a>
+</nav>
+<main>
+<section class="coa-hero">
+  <div class="coa-hero-main">
+    <div class="coa-breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span>COA Analysis</span></div>
+    <div class="coa-kicker">Quality documentation</div>
+    <h2>Certificate of <span>Analysis.</span></h2>
+    <p>Explore available laboratory analysis reports, view or download the original documents, and request analysis for a specific material or batch.</p>
+    <a class="coa-primary" href="#catalogue">Browse raw materials <span aria-hidden="true">↓</span></a>
+  </div>
+  <aside class="coa-hero-panel" aria-label="Certificate of Analysis information">
+    <div class="coa-panel-top"><div class="coa-doc-icon" aria-hidden="true">▤</div><div><strong>What a COA provides</strong><span>Batch-specific quality information</span></div></div>
+    <ul><li>Material identity and batch reference</li><li>Test results, units and specifications</li><li>Analysis date and issuing laboratory</li></ul>
+    <p>Reports relate to the samples identified in each document. They are not guaranteed specifications for every shipment. Confirm applicability to your batch with our team.</p>
+  </aside>
+</section>
+<section id="catalogue" class="coa-catalogue" aria-labelledby="coa-catalogue-title">
+  <div class="coa-section-head"><div><h2 id="coa-catalogue-title">Raw material catalogue</h2><p>Search by material, filter available reports, or enlarge a product photograph.</p></div><a href="index.html#raw">View products &amp; pricing →</a></div>
+  <div class="coa-controls">
+    <label class="coa-search"><span class="coa-search-icon" aria-hidden="true">⌕</span><input id="coa-search" type="search" placeholder="Search raw materials…" aria-label="Search raw materials"></label>
+    <div class="coa-filters" role="group" aria-label="Filter by category">
+      <button type="button" class="coa-filter active" data-category="all" aria-pressed="true">All materials</button><button type="button" class="coa-filter" data-category="grain" aria-pressed="false">Grains</button><button type="button" class="coa-filter" data-category="protein" aria-pressed="false">Protein</button><button type="button" class="coa-filter" data-category="additives" aria-pressed="false">Additives</button>
+    </div>
+    <label class="coa-availability"><input id="coa-available-only" type="checkbox"> <span>Reports available only</span></label>
+  </div>
+  <div class="coa-results-line"><span id="coa-count" aria-live="polite"></span><button id="coa-clear" type="button" hidden>Clear filters</button></div>
+  <div class="coa-register-note" id="coa-register-note"></div>
+  <div class="coa-grid" id="coa-grid"></div>
+  <div id="coa-empty" class="coa-empty" hidden><h3>No matching materials</h3><p>Try a different name or category, or turn off the available-reports filter.</p><button type="button" id="coa-reset">Show all materials</button></div>
+  <dialog id="coa-report-dialog" class="coa-report-dialog" aria-labelledby="coa-report-title">
+    <div class="coa-report-header"><div><div class="coa-report-kicker">Analysis documents</div><h2 id="coa-report-title"></h2></div><button type="button" id="coa-close-report" aria-label="Close reports">×</button></div>
+    <div class="coa-report-content" id="coa-report-content"></div>
+    <div class="coa-report-footer"><p>These are the supplied sample reports, not a guarantee of current stock specifications or independent verification by this website.</p><button type="button" id="coa-close-report-bottom">Close</button></div>
+  </dialog>
+  <noscript><p>Enable JavaScript to browse the COA catalogue, or contact JT Essentials Limited directly at +2348050232371.</p></noscript>
+</section>
+<section class="coa-contact">
+  <div><h2>Need a specific batch or certificate?</h2><p>Share the product name and batch reference, if known, with our team. We will help confirm the applicable documentation.</p></div>
+  <div class="coa-contact-actions"><a class="coa-primary" href="https://wa.me/2348050232371?text=Hello%20JT%20Essentials%2C%20I%20would%20like%20to%20request%20a%20Certificate%20of%20Analysis." target="_blank" rel="noopener">Request on WhatsApp</a><a class="coa-secondary" href="mailto:jtessentialslimited@gmail.com?subject=Certificate%20of%20Analysis%20request">Email us</a></div>
+</section>
+</main>
+<footer>© <span id="year"></span> JT ESSENTIALS LIMITED · Quality You Can Rely On<div class="jt-footer-links"><a href="index.html">Home</a><a href="index.html#raw">Raw Materials</a><a href="coa-analysis.html">COA Analysis</a><a href="index.html#contact">Contact</a></div></footer>
+</body>
+</html>
